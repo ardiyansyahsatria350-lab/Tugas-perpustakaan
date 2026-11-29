@@ -26,6 +26,7 @@ $status = isset($_GET["status"]) ? $_GET["status"] : "";
 
     <?php if ($status === "sukses") { ?>
         <p class="sukses">Pendaftaran anggota berhasil disimpan. </p>
+        <a href="data.php">lihat anggota</a>
     <?php } ?>
 
     <form action="proses_anggota.php" method="post">

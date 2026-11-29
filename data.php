@@ -37,6 +37,8 @@ $jumlah = mysqli_num_rows($hasil);
             <td><?php echo htmlspecialchars($baris["jenis_anggota"]); ?></td>
             <td><?php echo htmlspecialchars($baris["alamat"]); ?></td>
             <td>
+                <a href="edit_anggota.php?id=<?= $baris["id"]; ?>">Edit /</a>
+
                 <a href="detail.php?id=<?php echo (int) $baris["id"]; ?>">Detail</a>
                 <form class="inline" action="hapus.php" method="post"
                         onsubmit="return confirm('Yakin ingin menghapus data ini?');">
@@ -47,6 +49,7 @@ $jumlah = mysqli_num_rows($hasil);
         </tr>
         <?php } ?>
     </table> 
+    <a href="form_anggota.php">isi data anggota</a>
     <?php mysqli_free_result($hasil); ?>
 </body>
 </html>
