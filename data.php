@@ -1,6 +1,9 @@
 <?php
 
+session_start();
+
 require_once "koneksi.php";
+require_once "auth.php";
 
 $sql = "SELECT * FROM anggota ORDER BY id DESC; ";
 $hasil = mysqli_query($koneksi, $sql);
@@ -23,6 +26,10 @@ $jumlah = mysqli_num_rows($hasil);
     </style>
 </head>
 <body>
+    <form action="logout.php" method="POST" style="display:inline;"
+    onsubmit="return confirm('Yakin ingin logout?');">
+    <button type="submit">Log out</button><br>
+
     <table border="1" >
         <tr class="kolom">
             <th>No</th><th>No Anggota</th><th>Nama Lengkap</th><th>Email</th><th>Nomor HP</th><th>Jenis Anggota</th><th>Alamat</th><th>Aksi</th>
